@@ -60,7 +60,7 @@ On Kaggle the code falls back to `/kaggle/input/telco-customer-churn/`. Every no
 - The offline contact list includes customers who had already left; in production only active customers would be scored.
 
 ## Author
-- **Fellow:** Saksham Kumar , Ayush Pandey , Tanishq Patil
+- **Fellows:** Saksham Kumar , Ayush Pandey , Tanishq Patil
 - **Roll Number / Branch:** 20252043/Chemical , 20252015/Chemical , 20252052/Chemical
 - **Programme:** BSAC WinterLab 2026–27 (Track 08)
 - **Organising Body:** Business Strategy and Analytics Club (BSAC), MNNIT Allahabad
