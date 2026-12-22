@@ -107,7 +107,8 @@ s += ["\n### Risk deciles (actual labels)\n",
       "3. Offer, contact and servicing costs are illustrative, not observed. Currency assumed USD.\n"
       "4. Single snapshot: no dates, so no out-of-time validation; `tenure` and `TotalCharges` partly encode the outcome for churned customers.\n"
       "5. CLV is derived from the risk score, so value and risk are not independent.\n"
-      "6. Customers who had already left are in the offline contact list; in production only active customers would be scored.\n"]
+      "6. Customers who had already left are in the offline contact list; in production only active customers would be scored.\n"
+      "7. Linear scaling of the pooled monthly exposure hazard (0.00820/month) compresses hazard dispersion for the highest-risk customers (max ~0.0264/month), acting as a conservative lower bound on survival differences.\n"]
 (DOCS / "results_summary.md").write_text("\n".join(s))
 
 # ------------------------------------------------------------------ retention_playbook.md
@@ -142,6 +143,7 @@ p += ["Low Value / Low Risk loses money as a save target (break-even save rate f
       "Randomised holdout on the campaign list. Treatment = the playbook action; control = no contact. Primary metric = 90-day churn. Guardrails = offer cost, margin, complaint rate. "
       "Decision: continue if churn is significantly lower and measured ROI > 0; pivot if lower but ROI <= 0; stop if no significant difference.\n",
       table(["Effect to detect", "n per arm", "Total", "Fits in list?"], [[r["Effect to detect"], f'{r["n per arm"]:,}', f'{r["Total n"]:,}', r["Fits in list?"]] for r in eco["power"]]),
+      "\nOffer costs are modeled conservatively as paid to every contacted customer; if offers are only incurred on redemption, break-even save rates drop further.\n"
       "\nWhat would change the recommendation: a measured save rate below break-even; cost per retained customer above value per save; complaint rate above 2%.\n"]
 (DOCS / "retention_playbook.md").write_text("\n".join(p))
 
