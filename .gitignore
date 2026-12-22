@@ -1,0 +1,16 @@
+# data (download from Kaggle, see data/README.md)
+data/*.csv
+# python / jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.env
+# local files
+*.pdf
+.DS_Store
+# temporary helper files (should never be needed)
+nb_content.json
+fix_notebook*.py
+*_executed.ipynb
+tmp/

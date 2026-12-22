@@ -1,0 +1,13 @@
+# Versions below were used to build and test the project; newer minor versions should work.
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.4
+matplotlib>=3.8
+seaborn>=0.13
+xgboost>=2.0
+imbalanced-learn>=0.12
+statsmodels>=0.14
+streamlit>=1.40
+plotly>=5.20
+jupyter
+nbformat
