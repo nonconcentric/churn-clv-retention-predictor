@@ -103,4 +103,6 @@ Randomised holdout on the campaign list. Treatment = the playbook action; contro
 | break-even (8.3 pp) | 521 | 1,042 | yes |
 | assumed save rate (20% -> 13.5 pp) | 203 | 406 | yes |
 
+Offer costs are modeled conservatively as paid to every contacted customer; if offers are only incurred on redemption, break-even save rates drop further.
+
 What would change the recommendation: a measured save rate below break-even; cost per retained customer above value per save; complaint rate above 2%.
