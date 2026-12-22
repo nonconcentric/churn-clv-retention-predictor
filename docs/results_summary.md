@@ -195,3 +195,4 @@ The baseline churn rate is a snapshot proxy, not a measured 90-day rate.
 4. Single snapshot: no dates, so no out-of-time validation; `tenure` and `TotalCharges` partly encode the outcome for churned customers.
 5. CLV is derived from the risk score, so value and risk are not independent.
 6. Customers who had already left are in the offline contact list; in production only active customers would be scored.
+7. Linear scaling of the pooled monthly exposure hazard (0.00820/month) compresses hazard dispersion for the highest-risk customers (max ~0.0264/month), acting as a conservative lower bound on survival differences.
