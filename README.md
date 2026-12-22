@@ -61,6 +61,6 @@ On Kaggle the code falls back to `/kaggle/input/telco-customer-churn/`. Every no
 
 ## Author
 - **Fellow:** Saksham Kumar , Ayush Pandey , Tanishq Patil
-- **Roll Number / Branch:** 20252043 , 20252015 , 20252052
-- **Programme:** BSAC WinterLab 2026–27 (Individual Project, Track 08)
+- **Roll Number / Branch:** 20252043/Chemical , 20252015/Chemical , 20252052/Chemical
+- **Programme:** BSAC WinterLab 2026–27 (Track 08)
 - **Organising Body:** Business Strategy and Analytics Club (BSAC), MNNIT Allahabad
