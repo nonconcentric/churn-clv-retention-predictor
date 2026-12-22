@@ -59,11 +59,8 @@ On Kaggle the code falls back to `/kaggle/input/telco-customer-churn/`. Every no
 - CLV is derived from the risk score, so value and risk are not independent.
 - The offline contact list includes customers who had already left; in production only active customers would be scored.
 
-## Team
-| Area | Owner |
-|---|---|
-| EDA and data documentation (01) | |
-| Baseline, evaluation, model comparison, calibration (02, 03) | |
-| CLV and segmentation (04) | |
-| Economics, playbook, experiment design (05) | |
-| Dashboard and documentation | |
+## Author
+- **Fellow:** Saksham Kumar , Ayush Pandey , Tanishq Patil
+- **Roll Number / Branch:** 20252043 , 20252015 , 20252052
+- **Programme:** BSAC WinterLab 2026–27 (Individual Project, Track 08)
+- **Organising Body:** Business Strategy and Analytics Club (BSAC), MNNIT Allahabad
