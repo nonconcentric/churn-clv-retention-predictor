@@ -272,11 +272,13 @@ def segment_customers(
     clv_median = np.median(clv)
     df["value_segment"] = np.where(df["clv"] >= clv_median, "High Value", "Low Value")
     
-    # Risk segmentation: top X% by churn probability
-    risk_cutoff = np.percentile(churn_proba, 100 * (1 - outreach_capacity_pct))
-    df["risk_segment_capacity"] = np.where(
-        df["churn_probability"] >= risk_cutoff, "High Risk", "Low Risk"
-    )
+    # Risk segmentation: top X% by churn probability (rank-based so ties cannot inflate the list,
+    # matching src/economics.py:build_frame)
+    k = int(round(len(df) * outreach_capacity_pct))
+    rank = df["churn_probability"].rank(method="first", ascending=False)
+    is_high_risk = rank <= k
+    df["risk_segment_capacity"] = np.where(is_high_risk, "High Risk", "Low Risk")
+    risk_cutoff = float(df.loc[is_high_risk, "churn_probability"].min()) if k > 0 else 1.0
     
     # Also compute 0.5 threshold for comparison
     df["risk_segment_05"] = np.where(
