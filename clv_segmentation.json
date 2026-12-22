@@ -1,0 +1,246 @@
+{
+  "baseline_hazard": 0.008197727970525023,
+  "hazard_by_contract": {
+    "Month-to-month": 0.023679391060493334,
+    "One year": 0.002680359103532907,
+    "Two year": 0.0004991369090946904
+  },
+  "avg_tenure": 32.37114865824223,
+  "clv": {
+    "mean": 588.1478589684609,
+    "median": 649.5542013429665,
+    "min": -47.84365208649774,
+    "max": 1456.3111967786806,
+    "std": 412.9755763225104,
+    "n_negative": 1183,
+    "pct_negative": 16.796819537129064,
+    "mean_monthly_contribution": 30.333184722419418
+  },
+  "sanity_check": {
+    "mean_clv": 588.1478589684609,
+    "benchmark_clv": 727.996433338066,
+    "ratio": 0.8078993687807501,
+    "mean_monthly_contribution": 30.333184722419418,
+    "overall_hazard": 0.008314292193758526,
+    "expected_lifetime_months": 120.27482035701033,
+    "effective_horizon": 24.0
+  },
+  "risk": {
+    "cutoff_top_pct": 0.5257812161511911,
+    "n_high_risk_capacity": 1409,
+    "n_high_risk_05": 1547,
+    "clv_median": 649.5542013429665
+  },
+  "quadrants": [
+    {
+      "quadrant": "High Value / High Risk",
+      "count": 975,
+      "pct_of_total": 13.8,
+      "avg_clv": 818.71,
+      "avg_churn_prob": 0.65,
+      "total_clv": 798240.73,
+      "avg_monthly_charges": 89.53,
+      "avg_tenure": 13.43
+    },
+    {
+      "quadrant": "High Value / Low Risk",
+      "count": 2547,
+      "pct_of_total": 36.2,
+      "avg_clv": 980.38,
+      "avg_churn_prob": 0.19,
+      "total_clv": 2497035.5,
+      "avg_monthly_charges": 90.59,
+      "avg_tenure": 49.45
+    },
+    {
+      "quadrant": "Low Value / High Risk",
+      "count": 434,
+      "pct_of_total": 6.2,
+      "avg_clv": 480.8,
+      "avg_churn_prob": 0.64,
+      "total_clv": 208668.85,
+      "avg_monthly_charges": 61.41,
+      "avg_tenure": 4.28
+    },
+    {
+      "quadrant": "Low Value / Low Risk",
+      "count": 3087,
+      "pct_of_total": 43.8,
+      "avg_clv": 206.8,
+      "avg_churn_prob": 0.15,
+      "total_clv": 638380.28,
+      "avg_monthly_charges": 36.1,
+      "avg_tenure": 28.21
+    }
+  ],
+  "sensitivity": [
+    {
+      "Parameter": "Gross margin",
+      "Value": 0.5,
+      "Mean CLV": 335.2822519302592,
+      "Change vs base (%)": -42.99354374624384,
+      "% customers CLV<0": 23.47011216811018
+    },
+    {
+      "Parameter": "Gross margin",
+      "Value": 0.6,
+      "Mean CLV": 461.7150554493601,
+      "Change vs base (%)": -21.49677187312191,
+      "% customers CLV<0": 19.72170949879313
+    },
+    {
+      "Parameter": "Gross margin",
+      "Value": 0.7,
+      "Mean CLV": 588.1478589684609,
+      "Change vs base (%)": 0.0,
+      "% customers CLV<0": 16.796819537129064
+    },
+    {
+      "Parameter": "Gross margin",
+      "Value": 0.8,
+      "Mean CLV": 714.580662487562,
+      "Change vs base (%)": 21.496771873121958,
+      "% customers CLV<0": 0.07099247479767144
+    },
+    {
+      "Parameter": "Gross margin",
+      "Value": 0.9,
+      "Mean CLV": 841.0134660066628,
+      "Change vs base (%)": 42.993543746243866,
+      "% customers CLV<0": 0.0
+    },
+    {
+      "Parameter": "Annual discount rate",
+      "Value": 0.05,
+      "Mean CLV": 615.5819761469727,
+      "Change vs base (%)": 4.664493249474355,
+      "% customers CLV<0": 16.796819537129064
+    },
+    {
+      "Parameter": "Annual discount rate",
+      "Value": 0.08,
+      "Mean CLV": 598.7685287770137,
+      "Change vs base (%)": 1.8057822784869337,
+      "% customers CLV<0": 16.796819537129064
+    },
+    {
+      "Parameter": "Annual discount rate",
+      "Value": 0.1,
+      "Mean CLV": 588.1478589684609,
+      "Change vs base (%)": 0.0,
+      "% customers CLV<0": 16.796819537129064
+    },
+    {
+      "Parameter": "Annual discount rate",
+      "Value": 0.12,
+      "Mean CLV": 577.9644342693238,
+      "Change vs base (%)": -1.7314395596028542,
+      "% customers CLV<0": 16.796819537129064
+    },
+    {
+      "Parameter": "Annual discount rate",
+      "Value": 0.15,
+      "Mean CLV": 563.4525866965222,
+      "Change vs base (%)": -4.198820397859004,
+      "% customers CLV<0": 16.796819537129064
+    },
+    {
+      "Parameter": "Horizon (months)",
+      "Value": 12.0,
+      "Mean CLV": 324.68482443132973,
+      "Change vs base (%)": -44.79537424470319,
+      "% customers CLV<0": 16.796819537129064
+    },
+    {
+      "Parameter": "Horizon (months)",
+      "Value": 18.0,
+      "Mean CLV": 463.15589797661283,
+      "Change vs base (%)": -21.251792229775113,
+      "% customers CLV<0": 16.796819537129064
+    },
+    {
+      "Parameter": "Horizon (months)",
+      "Value": 24.0,
+      "Mean CLV": 588.1478589684609,
+      "Change vs base (%)": 0.0,
+      "% customers CLV<0": 16.796819537129064
+    },
+    {
+      "Parameter": "Horizon (months)",
+      "Value": 36.0,
+      "Mean CLV": 803.6269824048916,
+      "Change vs base (%)": 36.6368966834895,
+      "% customers CLV<0": 16.796819537129064
+    },
+    {
+      "Parameter": "Horizon (months)",
+      "Value": 48.0,
+      "Mean CLV": 981.185865046248,
+      "Change vs base (%)": 66.82639409197671,
+      "% customers CLV<0": 16.796819537129064
+    },
+    {
+      "Parameter": "Monthly servicing cost",
+      "Value": 5.0,
+      "Mean CLV": 786.0690360786244,
+      "Change vs base (%)": 33.65160207456896,
+      "% customers CLV<0": 0.0
+    },
+    {
+      "Parameter": "Monthly servicing cost",
+      "Value": 10.0,
+      "Mean CLV": 687.1084475235427,
+      "Change vs base (%)": 16.82580103728448,
+      "% customers CLV<0": 0.0
+    },
+    {
+      "Parameter": "Monthly servicing cost",
+      "Value": 15.0,
+      "Mean CLV": 588.1478589684609,
+      "Change vs base (%)": 0.0,
+      "% customers CLV<0": 16.796819537129064
+    },
+    {
+      "Parameter": "Monthly servicing cost",
+      "Value": 20.0,
+      "Mean CLV": 489.1872704133793,
+      "Change vs base (%)": -16.82580103728446,
+      "% customers CLV<0": 22.831179894931136
+    },
+    {
+      "Parameter": "Hazard scale",
+      "Value": 0.5,
+      "Mean CLV": 621.4802249230704,
+      "Change vs base (%)": 5.667344604989366,
+      "% customers CLV<0": 16.796819537129064
+    },
+    {
+      "Parameter": "Hazard scale",
+      "Value": 0.75,
+      "Mean CLV": 604.3959518828369,
+      "Change vs base (%)": 2.762586425609559,
+      "% customers CLV<0": 16.796819537129064
+    },
+    {
+      "Parameter": "Hazard scale",
+      "Value": 1.0,
+      "Mean CLV": 588.1478589684609,
+      "Change vs base (%)": 0.0,
+      "% customers CLV<0": 16.796819537129064
+    },
+    {
+      "Parameter": "Hazard scale",
+      "Value": 1.25,
+      "Mean CLV": 572.744987757986,
+      "Change vs base (%)": -2.618877375068518,
+      "% customers CLV<0": 16.796819537129064
+    },
+    {
+      "Parameter": "Hazard scale",
+      "Value": 1.5,
+      "Mean CLV": 558.1447031440117,
+      "Change vs base (%)": -5.101294745350438,
+      "% customers CLV<0": 16.796819537129064
+    }
+  ]
+}
