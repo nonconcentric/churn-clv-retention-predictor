@@ -7,7 +7,7 @@ seaborn>=0.13
 xgboost>=2.0
 imbalanced-learn>=0.12
 statsmodels>=0.14
-streamlit>=1.40
+streamlit>=1.50
 plotly>=5.20
 jupyter
 nbformat
