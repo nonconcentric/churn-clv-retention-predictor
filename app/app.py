@@ -170,10 +170,13 @@ res = eco.evaluate_list(df, df["in_list"], A)
 st.title("Retention planner")
 verb = "return" if res["net_value"] >= 0 else "lose"
 cls = "" if res["net_value"] >= 0 else "loss"
+roi_str = "N/A" if (res["roi"] is None or np.isnan(res["roi"])) else f'{res["roi"]:.0%}'
+be_val = res["breakeven_save_rate"]
+be_str = "unreachable" if (be_val is None or not np.isfinite(be_val)) else f"{be_val:.1%}"
 st.markdown(
     f'<div class="headline">Contacting <b>{res["customers"]:,}</b> customers costs <b>{money(res["spend"])}</b> and is expected to '
     f'<span class="{cls}"><b>{verb} {money(abs(res["net_value"]))}</b></span> net '
-    f'(ROI {res["roi"]:.0%}). It pays for itself if the contact saves at least <b>{res["breakeven_save_rate"]:.1%}</b> of customers who would '
+    f'(ROI {roi_str}). It pays for itself if the contact saves at least <b>{be_str}</b> of customers who would '
     f'have churned; you assumed <b>{A["save_rate"]:.0%}</b>.</div>',
     unsafe_allow_html=True,
 )
@@ -205,8 +208,12 @@ with tabs[0]:
         fig.add_hline(y=0, line_color=INK, line_width=1)
         fig.update_xaxes(title="Customers contacted, best first"); fig.update_yaxes(title="Cumulative expected net value ($)")
         st.plotly_chart(style(fig, 430), width="stretch")
+        k_ev = min(K, int((df["ev"] > 0).sum()))
+        ev_at_cap = float(pc_ev["cum_net"].iloc[k_ev - 1]) if k_ev > 0 else 0.0
+        rk_at_cap = float(pc_rk["cum_net"].iloc[K - 1]) if K > 0 else 0.0
+        ev_note = f"{money(ev_at_cap)} by expected value ({k_ev:,} positive-EV contacts)" if k_ev < K else f"{money(ev_at_cap)} by expected value"
         st.caption(f'Without a capacity limit, the best size is {int(pc_ev["contacted"][io]):,} customers for {money(pc_ev["cum_net"][io])}. '
-                   f'At your capacity of {K:,}: {money(pc_ev["cum_net"][K - 1])} by expected value vs {money(pc_rk["cum_net"][K - 1])} by risk alone.')
+                   f'At your capacity of {K:,}: {ev_note} vs {money(rk_at_cap)} by risk alone.')
     with right:
         st.subheader("Net value by quadrant if contacted")
         qe = eco.quadrant_economics(df, A)
@@ -305,6 +312,19 @@ with tabs[3]:
         dep = a3.selectbox("Has dependents", yn, index=1)
         gender = a3.selectbox("Gender", ["Male", "Female"])
         go_btn = st.form_submit_button("Score customer", type="primary")
+    # Enforce dataset structural constraints so the one-hot encoder never sees impossible combinations
+    auto_notes = []
+    if internet == "No":
+        if any(x != "No internet service" for x in (tech, security, backup, protect, stv, smov)):
+            auto_notes.append("Internet add-ons set to 'No internet service' because Internet service is 'No'.")
+        tech = security = backup = protect = stv = smov = "No internet service"
+    if phone == "No":
+        if lines != "No phone service":
+            auto_notes.append("Multiple lines set to 'No phone service' because Phone service is 'No'.")
+        lines = "No phone service"
+    if auto_notes:
+        st.info(" ".join(auto_notes))
+
     row = pd.DataFrame([{
         "gender": gender, "SeniorCitizen": int(senior), "Partner": partner, "Dependents": dep, "tenure": tenure, "PhoneService": phone,
         "MultipleLines": lines, "InternetService": internet, "OnlineSecurity": security, "OnlineBackup": backup, "DeviceProtection": protect,
@@ -312,10 +332,11 @@ with tabs[3]:
         "PaymentMethod": pay, "MonthlyCharges": monthly, "TotalCharges": round(tenure * monthly, 2)}])
     p_new = float(cal_model.predict_proba(row[all_features])[:, 1][0])
     h0 = estimate_baseline_hazard(df)
+    h0_eff = float(np.clip(h0 * A["hazard_scale"], CLV_CONFIG["hazard_clip_min"], CLV_CONFIG["hazard_clip_max"]))
     hz = np.clip(h0 * A["hazard_scale"] * p_new / df["p"].mean(), CLV_CONFIG["hazard_clip_min"], CLV_CONFIG["hazard_clip_max"])
     args = (A["horizon"], A["gross_margin"], A["servicing_cost"], A["annual_discount_rate"])
     clv_new = float(compute_clv(row, np.array([hz]), *args)[0])
-    v_new = float(compute_value_if_saved(row, h0, *args)[0])
+    v_new = float(compute_value_if_saved(row, h0_eff, *args)[0])
     is_hr = p_new >= df.loc[df["high_risk"], "p"].min()
     is_hv = clv_new >= df["clv"].median()
     quad = ("High" if is_hv else "Low") + " Value / " + ("High" if is_hr else "Low") + " Risk"
